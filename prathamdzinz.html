@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratham Dzinz | Premium Visuals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030303;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --accent-red: rgba(255, 45, 45, 0.2);
+            --accent-blue: rgba(0, 200, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            letter-spacing: -0.02em;
+        }
+
+        /* Liquid Glass Background */
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 30%, var(--accent-red), transparent 40%),
+                        radial-gradient(circle at 80% 70%, var(--accent-blue), transparent 40%);
+            filter: blur(120px);
+            opacity: 0.6;
+        }
+
+        /* Unique Logo Styling */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 40px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+        }
+
+        .logo span { font-weight: 400; opacity: 0.5; font-size: 0.8rem; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            line-height: 0.9;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 1.2rem;
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            background: var(--glass);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Portfolio Grid with Spacing */
+        .portfolio { padding: 100px 8%; }
+        .section-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            margin-bottom: 60px;
+            opacity: 0.4;
+            text-transform: uppercase;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.06);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: 0.6s;
+        }
+
+        .card:hover img { filter: grayscale(0%); transform: scale(1.05); }
+
+        .card-desc {
+            padding: 25px;
+            background: var(--glass);
+            backdrop-filter: blur(5px);
+        }
+
+        .card-desc h3 { font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+        .card-desc p { font-size: 0.75rem; color: #666; }
+
+        /* Trust Section */
+        .trust-section {
+            padding: 100px 10%;
+            background: linear-gradient(to bottom, transparent, #080808);
+        }
+
+        .testimonial {
+            font-size: 1.5rem;
+            max-width: 800px;
+            line-height: 1.4;
+            font-weight: 200;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 100px 10%;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-links a {
+            display: block;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover { opacity: 0.5; padding-left: 20px; }
+
+        @media (max-width: 768px) {
+            .hero { padding-top: 150px; }
+            .grid { gap: 20px; }
+            .card img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-bg"></div>
+
+    <nav>
+        <div class="logo">PRATHAM <span>DZINZ</span></div>
+        <div class="badge">Ludhiana, IN</div>
+    </nav>
+
+    <section class="hero">
+        <div class="badge" style="margin-bottom: 20px;">Available for Freelance</div>
+        <h1>VISUALS THAT COMMAND FOCUS.</h1>
+        <p>I transform brand identities into premium experiences. Obsessed with balance, driven by results, and risk-free for you.</p>
+        <div>
+            <span class="badge" style="background: white; color: black; font-weight: 700;">Zero Upfront Cost</span>
+        </div>
+    </section>
+
+    <section class="portfolio">
+        <h2 class="section-title">Selected Works / 01-35</h2>
+        <div class="grid">
+            <div class="card"><img src="https://i.ibb.co/XxkZb62T/GENTELMAN-1.png">
+                <div class="card-desc"><h3>Gentle Cut I</h3><p>Brand Identity & Flex Design</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/Ngk5Fkv1/GENTELMAN-2.png">
+                <div class="card-desc"><h3>Gentle Cut II</h3><p>Promotional Assets</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/4wvsCLqb/GENTELMAN.png">
+                <div class="card-desc"><h3>Gentle Cut III</h3><p>Social Media Presence</p></div>
+            </div>
+
+            <div class="card"><img src="https://i.ibb.co/sv2YrvHx/Airpods-Max.png">
+                <div class="card-desc"><h3>AirPods Max</h3><p>Product Visualization</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/hxq3Xc8P/airpods-music.png">
+                <div class="card-desc"><h3>AirPods Audio</h3><p>Editorial Concept</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/ymvwDfDW/Airpods-case-max.png">
+                <div class="card-desc"><h3>Case Concept</h3><p>3D Style Rendering</p></div>
+            </div>
+
+            <div class="card"><img src="https://i.ibb.co/fGMtvxwJ/Nike-Max.png">
+                <div class="card-desc"><h3>Nike Air Max</h3><p>Ad Campaign Concept</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/W4CX4X7w/VA.png">
+                <div class="card-desc"><h3>VA Brand</h3><p>Core Identity</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/GSzPDZ9/VA-4.png">
+                <div class="card-desc"><h3>VA Alt</h3><p>Minimalist Mark</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/jPQDMyyy/VA-3.png">
+                <div class="card-desc"><h3>VA Abstract</h3><p>Brand Motif</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/vCRPC8Wf/Leafora-MAX.png">
+                <div class="card-desc"><h3>Leafora</h3><p>Luxury Identity</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/s9Lv1Hqb/Omni-Max.png">
+                <div class="card-desc"><h3>Omni</h3><p>Technical Branding</p></div>
+            </div>
+
+            <div class="card"><img src="https://i.ibb.co/B5Lr1yD1/watched.png">
+                <div class="card-desc"><h3>WATCHED</h3><p>Experimental Noir</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/gpQPt0f/Focus-max.png">
+                <div class="card-desc"><h3>FOCUS</h3><p>Visual Grittiness</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/0y6XpQSS/Fragment-max.png">
+                <div class="card-desc"><h3>FRAGMENT</h3><p>Typography Post-Processing</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/Hf5cBH1q/Dsgn.png">
+                <div class="card-desc"><h3>Design Theory</h3><p>Abstract Composition</p></div>
+            </div>
+
+            <div class="card"><img src="https://i.ibb.co/PGkLJngj/Hoodie.png">
+                <div class="card-desc"><h3>Oxen Wear</h3><p>Streetwear Mockup</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/9mw0Fgb7/MONSTER.png">
+                <div class="card-desc"><h3>Monster Apparel</h3><p>Urban Collection</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/LdfsNJDY/Untitled-1.png">
+                <div class="card-desc"><h3>Outfit Haul</h3><p>Editorial Layout</p></div>
+            </div>
+            <div class="card"><img src="https://i.ibb.co/qY0Mm8W7/heads-2.png">
+                <div class="card-desc"><h3>Heads II</h3><p>Artistic Direction</p></div>
+            </div>
+
+            <div class="card"><img src="https://i.ibb.co/WvBZ8k9k/1.png"><div class="card-desc"><h3>Series 01</h3><p>Graphic Study</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/DH5H3QLy/1-copy.png"><div class="card-desc"><h3>Series 01b</h3><p>Variation</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/mFqZmMyh/2.png"><div class="card-desc"><h3>Series 02</h3><p>Graphic Study</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/60B1S5Vg/2-copy.png"><div class="card-desc"><h3>Series 02b</h3><p>Variation</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/Qj6wc3qg/3.png"><div class="card-desc"><h3>Series 03</h3><p>Graphic Study</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/TxTkH4P0/4.png"><div class="card-desc"><h3>Series 04</h3><p>Graphic Study</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/hJyjh14c/5.png"><div class="card-desc"><h3>Series 05</h3><p>Graphic Study</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/bgntBj0W/L.png"><div class="card-desc"><h3>Project L</h3><p>Abstract Logo</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/Rpkk9phd/Music-Pro-max.png"><div class="card-desc"><h3>Music Pro</h3><p>App UI Concept</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/d0Bbzdpp/Airways-3.png"><div class="card-desc"><h3>Airways</h3><p>Commercial Ad</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/btt05N4/Poster-leaf.png"><div class="card-desc"><h3>Leaf Poster</h3><p>Nature Editorial</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/04kzp1v/tral-gra-max.png"><div class="card-desc"><h3>Tral Gra</h3><p>Branding</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/YBvdpNBq/Unleash-max.png"><div class="card-desc"><h3>Unleash</h3><p>Creative Ad</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/XxkZb62T/GENTELMAN-1.png"><div class="card-desc"><h3>Proof Of Work</h3><p>Client Satisfied</p></div></div>
+            <div class="card"><img src="https://i.ibb.co/nHD1nx5/Apple-2.png"><div class="card-desc"><h3>Apple Concept</h3><p>Tech Visualization</p></div></div>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <h2 class="section-title">Testimonials</h2>
+        <div class="testimonial">
+            "Pratham took our vision for <b>Gentle Cut</b> and made it look premium. His pay-after-satisfied policy shows how much he trusts his own skill. He's officially our go-to designer."
+        </div>
+        <p style="opacity: 0.5;">— Local Client, Ludhiana</p>
+    </section>
+
+    <footer>
+        <h2 class="section-title">Ready to work?</h2>
+        <div class="contact-links">
+            <a href="mailto:pratham.lg.128@gmail.com">Email.</a>
+            <a href="tel:+916239676962">Call / WhatsApp.</a>
+            <a href="https://instagram.com/dzinz_by_me">Instagram.</a>
+        </div>
+        <p style="margin-top: 40px; color: #444; font-size: 0.8rem;">
+            Pratham Dzinz © 2026. Design solving problems. 
+            <br>Freshly launched. Follow for new content.
+        </p>
+    </footer>
+
+</body>
+</html>
